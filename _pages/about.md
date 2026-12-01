@@ -20,6 +20,7 @@ You can find my publications on <a href='https://scholar.google.com/citations?us
 
 
 # 🔥 News
+- *2026.11*: &nbsp;📄 Two new preprints on arXiv: [PathSleuth](https://arxiv.org/abs/2611.39487) on tracing visual evidence in pathology models, and [STRIDE](https://arxiv.org/abs/2611.39480) on humanoid motion under reworded commands.
 - *2026.08*: &nbsp;📦 Released the [TC-SSA dataset](https://huggingface.co/datasets/OzzyChen97/TC-SSA) on Hugging Face.
 - *2026.08*: &nbsp;🌐 Started working on QuantVLA as a Remote Research Assistant, jointly supervised by [Assistant Professor Xiao Luo](https://luoxiao12.github.io/) ([University of Wisconsin–Madison](https://www.wisc.edu/)) and [Assistant Professor Yiyang Gu](https://www.bza.edu.cn/teacher/j9n3khin72s1jan0vp9gbehuyivdvcxr) ([Beijing Zhongguancun Academy](https://www.bza.edu.cn/)).
 - *2026.06*: &nbsp;🚀 Joined Di² Lab at [HKUST(GZ)](https://www.hkust-gz.edu.cn/) as a Research Assistant, supervised by **Associate Professor Yutao YUE**.
@@ -67,8 +68,8 @@ You can find my publications on <a href='https://scholar.google.com/citations?us
     </a>
   </div></div>
   <div class="paper-box-text">
-    <h3>Say It Differently, Move the Same: Trustworthy Motion Generation for Language-Driven Humanoids</h3>
-    <p class="project-authors">Wenshuo Chen<sup>1</sup>, <strong>Zhuo Chen</strong><sup>1</sup>, honglin chu<sup>2</sup>, Shaofeng Liang<sup>1</sup>, Lei Wang<sup>3</sup>, Shang Gao<sup>4</sup>, Jianfei Song<sup>2</sup>, Shiming Li<sup>2</sup>, Xiucheng Wang<sup>5</sup>, Le Yang<sup>6</sup>, Bowen Tian<sup>1</sup>, Jiemin Wu<sup>1</sup>, Songning Lai<sup>1</sup>, Yutao Yue<sup>1</sup></p>
+    <h3><a href="https://arxiv.org/abs/2611.39480">Say It Differently, Move the Same: Trustworthy Motion Generation for Language-Driven Humanoids</a></h3>
+    <p class="project-authors">Wenshuo Chen<sup>1</sup>, <strong>Zhuo Chen</strong><sup>1</sup>, Honglin Chu<sup>2</sup>, Shaofeng Liang<sup>1</sup>, Lei Wang<sup>3</sup>, Shang Gao<sup>4</sup>, Jianfei Song<sup>2</sup>, Shiming Li<sup>2</sup>, Xiucheng Wang<sup>5</sup>, Le Yang<sup>6</sup>, Bowen Tian<sup>1</sup>, Jiemin Wu<sup>1</sup>, Songning Lai<sup>1</sup>, Yutao Yue<sup>1</sup></p>
     <details class="project-affiliations">
       <summary>Author affiliations</summary>
       <ol>
@@ -80,6 +81,7 @@ You can find my publications on <a href='https://scholar.google.com/citations?us
         <li>Sun Yat-sen University (mail.sysu.edu.cn)</li>
       </ol>
     </details>
+    <p>arXiv:2611.39480 · <a href="https://arxiv.org/pdf/2611.39480" aria-label="Read the STRIDE paper (PDF)">PDF</a> <span class="paper_citation" data-arxiv="2611.39480"></span></p>
     <ul>
       <li>STRIDE trains a motion generator to preserve the movement when a command is rephrased, but change it when an instruction changes meaning, such as switching from left to right.</li>
       <li>On ECHO Lite, motion similarity across paraphrases rose from <strong>0.571 to 0.835</strong>. On a physical Unitree G1, the robot crossed its forearms and walked forward under reworded commands.</li>
@@ -94,7 +96,7 @@ You can find my publications on <a href='https://scholar.google.com/citations?us
     </a>
   </div></div>
   <div class="paper-box-text">
-    <h3>Guessing or Looking? Visual Evidence Tracing and Anchoring for Whole-Slide Pathology VLMs</h3>
+    <h3><a href="https://arxiv.org/abs/2611.39487">Guessing or Looking? Visual Evidence Tracing and Anchoring for Whole-Slide Pathology VLMs</a></h3>
     <p class="project-authors"><strong>Zhuo Chen</strong><sup>1</sup>, Wenshuo Chen<sup>1</sup>, Shaofeng Liang<sup>1</sup>, Lei Wang<sup>2</sup>, Le Yang<sup>3</sup>, Zirui Wang<sup>1</sup>, Kaishen Yuan<sup>1</sup>, Songning Lai<sup>1</sup>, Jin-Hao Sheng<sup>4</sup>, Lujundong Li<sup>1</sup>, Yutao Yue<sup>1</sup></p>
     <details class="project-affiliations">
       <summary>Author affiliations</summary>
@@ -105,6 +107,7 @@ You can find my publications on <a href='https://scholar.google.com/citations?us
         <li>Nanjing University (nju.edu.cn)</li>
       </ol>
     </details>
+    <p>arXiv:2611.39487 · <a href="https://arxiv.org/pdf/2611.39487" aria-label="Read the PathSleuth paper (PDF)">PDF</a> <span class="paper_citation" data-arxiv="2611.39487"></span></p>
     <ul>
       <li>PathSleuth traces tissue patches through eight compressed visual slots. Swapping one slot with its counterpart from another patient tests whether the model uses that evidence in its answer.</li>
       <li>Restoring the three highest-ranked slots after swapping all eight recovered <strong>81% of the mean loss</strong> in log probability for the correct answer.</li>
