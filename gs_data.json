@@ -1,0 +1,69 @@
+{
+  "container_type": "Author",
+  "source": "AUTHOR_PROFILE_PAGE",
+  "scholar_id": "x81ITIYAAAAJ",
+  "name": "Zhuo Chen",
+  "affiliation": "University of Nottingham NingBo China ; Hong Kong University of Science and Technology (Guangzhou)",
+  "citedby": 12,
+  "citedby5y": 12,
+  "hindex": 2,
+  "hindex5y": 2,
+  "i10index": 0,
+  "i10index5y": 0,
+  "publications": {
+    "x81ITIYAAAAJ:u5HHmVD_uO8C": {
+      "container_type": "Publication",
+      "source": "AUTHOR_PUBLICATION_ENTRY",
+      "bib": {
+        "title": "Tc-ssa: Token compression via semantic slot aggregation for gigapixel pathology reasoning",
+        "author": "Z Chen, X Yang, L Xu",
+        "pub_year": "2026",
+        "citation": "International Conference on Medical Image Computing and Computer-Assisted …, 2026"
+      },
+      "filled": false,
+      "author_pub_id": "x81ITIYAAAAJ:u5HHmVD_uO8C",
+      "num_citations": 6
+    },
+    "x81ITIYAAAAJ:u-x6o8ySG0sC": {
+      "container_type": "Publication",
+      "source": "AUTHOR_PUBLICATION_ENTRY",
+      "bib": {
+        "title": "Learnable Token Sparsification for Efficient Gigapixel Whole Slide Image Reasoning",
+        "author": "J Chen, L He, Z Chen, S Young, L Xu",
+        "pub_year": "2026",
+        "citation": "arXiv preprint arXiv:2606.08641, 2026"
+      },
+      "filled": false,
+      "author_pub_id": "x81ITIYAAAAJ:u-x6o8ySG0sC",
+      "num_citations": 5
+    },
+    "x81ITIYAAAAJ:d1gkVwhDpl0C": {
+      "container_type": "Publication",
+      "source": "AUTHOR_PUBLICATION_ENTRY",
+      "bib": {
+        "title": "Say It Differently, Move the Same: Trustworthy Motion Generation for Language-Driven Humanoids",
+        "author": "W Chen, Z Chen, H Chu, S Liang, L Wang, S Gao, J Song, S Li, X Wang, ...",
+        "pub_year": "2026",
+        "citation": "arXiv preprint arXiv:2611.39480, 2026"
+      },
+      "filled": false,
+      "author_pub_id": "x81ITIYAAAAJ:d1gkVwhDpl0C",
+      "num_citations": 1
+    },
+    "x81ITIYAAAAJ:9yKSN-GCB0IC": {
+      "container_type": "Publication",
+      "source": "AUTHOR_PUBLICATION_ENTRY",
+      "bib": {
+        "title": "Guessing or Looking? Visual Evidence Tracing and Anchoring for Whole-Slide Pathology VLMs",
+        "author": "Z Chen, W Chen, S Liang, L Wang, L Yang, Z Wang, K Yuan, S Lai, ...",
+        "pub_year": "2026",
+        "citation": "arXiv preprint arXiv:2611.39487, 2026"
+      },
+      "filled": false,
+      "author_pub_id": "x81ITIYAAAAJ:9yKSN-GCB0IC",
+      "num_citations": 0
+    }
+  },
+  "source_route": "wayback",
+  "updated": "2026-12-06T11:51:26.810458+00:00"
+}
