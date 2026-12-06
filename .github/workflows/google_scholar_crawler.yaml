@@ -29,12 +29,9 @@ jobs:
         id: snapshot
         run: |
           set -o pipefail
-          if git fetch --no-tags --depth=1 origin google-scholar-stats && \
-             git show FETCH_HEAD:gs_data.json > "$RUNNER_TEMP/gs_data.json"; then
-            python3 google_scholar_crawler/snapshot_status.py "$RUNNER_TEMP/gs_data.json" | tee -a "$GITHUB_OUTPUT"
-          else
-            printf 'age_hours=-1\ndue=true\nstale=true\nexpired=true\n' | tee -a "$GITHUB_OUTPUT"
-          fi
+          git fetch --no-tags --depth=1 origin google-scholar-stats
+          git worktree add --detach "$RUNNER_TEMP/published-stats" FETCH_HEAD
+          python3 google_scholar_crawler/snapshot_status.py "$RUNNER_TEMP/published-stats/gs_data.json" | tee -a "$GITHUB_OUTPUT"
 
       - name: Set up Python
         if: steps.snapshot.outputs.due == 'true' || github.event_name != 'schedule'
@@ -48,11 +45,16 @@ jobs:
         if: steps.snapshot.outputs.due == 'true' || github.event_name != 'schedule'
         run: pip install -r google_scholar_crawler/requirements.txt
 
+      - name: Test citation refresh rules
+        if: steps.snapshot.outputs.due == 'true' || github.event_name != 'schedule'
+        run: python -m unittest discover -s google_scholar_crawler -p 'test_*.py'
+
       - name: Fetch citation data
         id: citations
         if: steps.snapshot.outputs.due == 'true' || github.event_name != 'schedule'
         env:
           GOOGLE_SCHOLAR_ID: ${{ secrets.GOOGLE_SCHOLAR_ID }}
+          GOOGLE_SCHOLAR_PREVIOUS_SNAPSHOT: ${{ runner.temp }}/published-stats/gs_data.json
           # Google blocks GitHub-hosted runners, so fall back to the Wayback
           # Machine, which crawls the profile from archive.org's own network.
           GOOGLE_SCHOLAR_ROUTES: direct,translate,wayback
@@ -78,18 +80,17 @@ jobs:
       - name: Push to google-scholar-stats branch
         if: steps.citations.outputs.result == 'updated'
         run: |
-          cd ./google_scholar_crawler/results
-          git init
+          cp google_scholar_crawler/results/{gs_data.json,gs_data_shieldsio.json} "$RUNNER_TEMP/published-stats/"
+          cd "$RUNNER_TEMP/published-stats"
           git config --local user.name "${GITHUB_ACTOR}"
           git config --local user.email "${GITHUB_ACTOR}@users.noreply.github.com"
-          export remote_repo="https://${GITHUB_ACTOR}:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git"
-          git add *.json
+          git add gs_data.json gs_data_shieldsio.json
           if git diff --cached --quiet; then
             echo "No citation data changes to publish."
             exit 0
           fi
           git commit -m "Updated Citation Data"
-          git push "${remote_repo}" HEAD:google-scholar-stats --force
+          git push origin HEAD:refs/heads/google-scholar-stats
 
       - name: Report delayed citation update
         if: steps.citations.outputs.result == 'temporarily_unavailable'

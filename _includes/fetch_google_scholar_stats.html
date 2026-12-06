@@ -1,16 +1,13 @@
 <script>
     $(document).ready(function () {
-        var citationEles = document.querySelectorAll('.paper_citation[data-arxiv]');
-        var pendingPaperCitations = {};
+        var citationEles = document.querySelectorAll('.paper_citation');
 
         function normalizeArxivId(arxivId) {
             return (arxivId || '').replace(/^arXiv:/i, '').replace(/v\d+$/i, '').trim();
         }
 
         function setPaperCitation(el, count) {
-            if (count !== undefined && count !== null) {
-                el.innerHTML = '| Citations: ' + count;
-            }
+            el.textContent = '| Citations: ' + (Number.isInteger(count) && count >= 0 ? count : '-');
         }
 
         // Read the citation snapshot published by the daily workflow.
@@ -20,12 +17,6 @@
         var gsDataBaseUrl = 'https://raw.githubusercontent.com/{{ site.repository }}/'
         {% endif %}
 
-        citationEles.forEach(function(el) {
-            var arxivId = normalizeArxivId(el.getAttribute('data-arxiv'));
-            if (!arxivId) return;
-            pendingPaperCitations[arxivId] = el;
-        });
-
         // Avoid serving a stale snapshot from the browser/CDN cache after the workflow updates it.
         var gsDataUrl = gsDataBaseUrl + "google-scholar-stats/gs_data.json?v=" + Date.now();
         $.getJSON(gsDataUrl, function(data) {
@@ -34,23 +25,17 @@
                 if (totalCitEl) totalCitEl.innerHTML = data['citedby'];
             }
 
-            if (data['publications']) {
-                Object.keys(data['publications']).forEach(function(pubId) {
-                    var pub = data['publications'][pubId];
-                    var citationText = pub && pub['bib'] && pub['bib']['citation'];
-                    var arxivMatch = citationText && citationText.match(/arXiv:([0-9.]+)/i);
-                    if (!arxivMatch) return;
-
-                    var arxivId = normalizeArxivId(arxivMatch[1]);
-                    if (pendingPaperCitations[arxivId]) {
-                        setPaperCitation(pendingPaperCitations[arxivId], pub['num_citations'] || 0);
-                        delete pendingPaperCitations[arxivId];
-                    }
-                });
-            }
-
-            Object.keys(pendingPaperCitations).forEach(function(arxivId) {
-                setPaperCitation(pendingPaperCitations[arxivId], '-');
+            var publications = data.publications || {};
+            var byArxiv = new Map();
+            Object.values(publications).forEach(function(pub) {
+                var citation = pub.bib && pub.bib.citation;
+                var match = citation && citation.match(/arXiv:\s*(\d{4}\.\d{4,5})/i);
+                if (match) byArxiv.set(match[1], pub);
+            });
+            citationEles.forEach(function(el) {
+                var pub = publications[el.getAttribute('data-scholar-id')] ||
+                    byArxiv.get(normalizeArxivId(el.getAttribute('data-arxiv')));
+                setPaperCitation(el, pub && pub.num_citations);
             });
         }).fail(function() {
             var totalCitEl = document.getElementById('total_cit');

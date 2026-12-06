@@ -248,7 +248,7 @@ def fetch_direct(session, author_id):
         PROFILE_URL, params=profile_params(author_id), timeout=(5, 20)
     )
     raise_if_blocked(response, "direct")
-    return response.text
+    return response.text, datetime.now(timezone.utc)
 
 
 def fetch_translate(session, author_id):
@@ -261,7 +261,7 @@ def fetch_translate(session, author_id):
     }
     response = session.get(TRANSLATED_PROFILE_URL, params=params, timeout=(5, 30))
     raise_if_blocked(response, "translate")
-    return response.text
+    return response.text, datetime.now(timezone.utc)
 
 
 def wayback_capture_time(url):
@@ -321,13 +321,12 @@ def fetch_wayback(session, author_id):
                     f"Wayback capture time: {captured_at.isoformat()} "
                     f"({int(age.total_seconds() // 60)} minutes ago)"
                 )
-                if age > WAYBACK_MAX_CAPTURE_AGE:
+                if age < timedelta(0) or age > WAYBACK_MAX_CAPTURE_AGE:
                     raise ScholarTemporarilyUnavailable(
                         "wayback: archive.org returned a capture from "
-                        f"{captured_at.isoformat()}, older than "
-                        f"{WAYBACK_MAX_CAPTURE_AGE}"
+                        f"{captured_at.isoformat()}, outside the allowed capture window"
                     )
-                return response.text
+                return response.text, captured_at
 
         if attempt < WAYBACK_ATTEMPTS:
             print(
@@ -346,7 +345,24 @@ FETCHERS = {
 }
 
 
-def fetch_author(author_id, routes):
+def check_fallback(author, route, observed_at, previous):
+    if not previous or route == "direct":
+        return  # Live Scholar may legitimately revise counts downwards.
+    last_time = datetime.fromisoformat(previous["updated"])
+    if last_time.tzinfo is None:
+        last_time = last_time.replace(tzinfo=timezone.utc)
+    if observed_at <= last_time:
+        raise ScholarTemporarilyUnavailable(f"{route}: observation is not newer than the published snapshot")
+    old_pubs = previous["publications"]
+    new_pubs = author["publications"]
+    if author["citedby"] < previous["citedby"] or any(
+        key not in new_pubs or new_pubs[key]["num_citations"] < old["num_citations"]
+        for key, old in old_pubs.items()
+    ):
+        raise ScholarTemporarilyUnavailable(f"{route}: missing papers or lower counts need direct Scholar confirmation")
+
+
+def fetch_author(author_id, routes, previous=None):
     session = make_session()
     temporary_errors = []
     hard_errors = []
@@ -354,8 +370,9 @@ def fetch_author(author_id, routes):
     for route in routes:
         print(f"Trying route: {route}")
         try:
-            html = FETCHERS[route](session, author_id)
+            html, observed_at = FETCHERS[route](session, author_id)
             author = parse_author(html, author_id)
+            check_fallback(author, route, observed_at, previous)
         except (
             ScholarTemporarilyUnavailable,
             requests.ConnectionError,
@@ -372,6 +389,7 @@ def fetch_author(author_id, routes):
 
         print(f"  succeeded via {route}")
         author["source_route"] = route
+        author["updated"] = observed_at.isoformat()
         return author
 
     summary = "; ".join(temporary_errors + hard_errors)
@@ -421,7 +439,14 @@ def main():
     print(f"Fetching Google Scholar profile for: {author_id}")
     print(f"Routes: {', '.join(routes)}")
     try:
-        author = fetch_author(author_id, routes)
+        previous_path = os.environ.get("GOOGLE_SCHOLAR_PREVIOUS_SNAPSHOT")
+        previous = None
+        if previous_path:
+            with open(previous_path, encoding="utf-8") as handle:
+                previous = json.load(handle)
+            if previous["scholar_id"] != author_id:
+                raise ValueError("Previous snapshot belongs to a different Scholar profile.")
+        author = fetch_author(author_id, routes, previous)
     except ScholarTemporarilyUnavailable as error:
         print(f"Google Scholar is temporarily unavailable: {error}", file=sys.stderr)
         print("The previous citation snapshot will be kept.", file=sys.stderr)
@@ -431,7 +456,6 @@ def main():
         print("The previous citation snapshot will be kept.", file=sys.stderr)
         return 1
 
-    author["updated"] = datetime.now(timezone.utc).isoformat()
     write_results(author)
     print(f"Author: {author['name']}")
     print(f"Total citations: {author['citedby']}")

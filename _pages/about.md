@@ -81,7 +81,7 @@ You can find my publications on <a href='https://scholar.google.com/citations?us
         <li>Sun Yat-sen University (mail.sysu.edu.cn)</li>
       </ol>
     </details>
-    <p>arXiv:2611.39480 · <a href="https://arxiv.org/pdf/2611.39480" aria-label="Read the STRIDE paper (PDF)">PDF</a> <span class="paper_citation" data-arxiv="2611.39480"></span></p>
+    <p>arXiv:2611.39480 · <a href="https://arxiv.org/pdf/2611.39480" aria-label="Read the STRIDE paper (PDF)">PDF</a> <span class="paper_citation" data-scholar-id="x81ITIYAAAAJ:d1gkVwhDpl0C" data-arxiv="2611.39480"></span></p>
     <ul>
       <li>STRIDE trains a motion generator to preserve the movement when a command is rephrased, but change it when an instruction changes meaning, such as switching from left to right.</li>
       <li>On ECHO Lite, motion similarity across paraphrases rose from <strong>0.571 to 0.835</strong>. On a physical Unitree G1, the robot crossed its forearms and walked forward under reworded commands.</li>
@@ -107,7 +107,7 @@ You can find my publications on <a href='https://scholar.google.com/citations?us
         <li>Nanjing University (nju.edu.cn)</li>
       </ol>
     </details>
-    <p>arXiv:2611.39487 · <a href="https://arxiv.org/pdf/2611.39487" aria-label="Read the PathSleuth paper (PDF)">PDF</a> <span class="paper_citation" data-arxiv="2611.39487"></span></p>
+    <p>arXiv:2611.39487 · <a href="https://arxiv.org/pdf/2611.39487" aria-label="Read the PathSleuth paper (PDF)">PDF</a> <span class="paper_citation" data-scholar-id="x81ITIYAAAAJ:9yKSN-GCB0IC" data-arxiv="2611.39487"></span></p>
     <ul>
       <li>PathSleuth traces tissue patches through eight compressed visual slots. Swapping one slot with its counterpart from another patient tests whether the model uses that evidence in its answer.</li>
       <li>Restoring the three highest-ranked slots after swapping all eight recovered <strong>81% of the mean loss</strong> in log probability for the correct answer.</li>
@@ -124,7 +124,7 @@ You can find my publications on <a href='https://scholar.google.com/citations?us
 
 **Zhuo Chen**, Xiaoyu Yang, Lijian Xu
 
-<span class="paper_citation" data-arxiv="2603.01143"></span>
+<span class="paper_citation" data-scholar-id="x81ITIYAAAAJ:u5HHmVD_uO8C" data-arxiv="2603.01143"></span>
 
 <span class="dataset-stat">📦 <a href="https://huggingface.co/datasets/OzzyChen97/TC-SSA">Dataset</a> · Total downloads: <strong id="tc_ssa_total_downloads">-</strong></span>
 
@@ -139,7 +139,7 @@ You can find my publications on <a href='https://scholar.google.com/citations?us
 
 [SparseLearn: Learnable Token Pruning with Continuous Noise Gating for Gigapixel Whole-Slide Images](https://arxiv.org/abs/2606.08641)
 
-<span class="paper_citation" data-arxiv="2606.08641"></span>
+<span class="paper_citation" data-scholar-id="x81ITIYAAAAJ:u-x6o8ySG0sC" data-arxiv="2606.08641"></span>
 
 - Learnable token pruning for gigapixel WSI reasoning: a lightweight scorer is optimized end-to-end from downstream supervision instead of relying on training-free spatial sampling.
 - During training, a differentiable Soft Top-K turns scores into continuous token weights that gate variance-preserving noise injection, and a diagonal-attention denoiser recovers the features without cross-token leakage.
