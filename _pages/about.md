@@ -16,8 +16,8 @@ redirect_from:
     <h2>About me</h2>
     <p>I study <strong>Mathematics &amp; Applied Mathematics</strong> at the <a href="https://www.nottingham.edu.cn/">University of Nottingham Ningbo China</a>. My research focuses on <strong>computational pathology</strong> and <strong>embodied AI</strong>.</p>
     <p>I’m a research assistant at the Di² Lab at <a href="https://www.hkust-gz.edu.cn/">HKUST(GZ)</a>, where I work on text-to-motion generation and embodied AI with Associate Professor Yutao YUE.</p>
-    <p>I also work remotely on <strong>QuantVLA</strong>, a project on quantizing vision-language-action models, jointly supervised by <a href="https://luoxiao12.github.io/">Assistant Professor Xiao Luo</a> at the <a href="https://www.wisc.edu/">University of Wisconsin–Madison</a> and <a href="https://www.bza.edu.cn/teacher/j9n3khin72s1jan0vp9gbehuyivdvcxr">Assistant Professor Yiyang Gu</a> at the <a href="https://www.bza.edu.cn/">Beijing Zhongguancun Academy</a>.</p>
-    <p>Previously, I developed <strong>TC-SSA</strong> for efficient gigapixel pathology reasoning at Shenzhen University of Advanced Technology.</p>
+    <p>As a remote research assistant, I focus on <strong>efficient vision-language-action models</strong>. I’m jointly supervised by <a href="https://luoxiao12.github.io/">Assistant Professor Xiao Luo</a> at the <a href="https://www.wisc.edu/">University of Wisconsin–Madison</a> and <a href="https://www.bza.edu.cn/teacher/j9n3khin72s1jan0vp9gbehuyivdvcxr">Assistant Professor Yiyang Gu</a> at the <a href="https://www.bza.edu.cn/">Beijing Zhongguancun Academy</a>.</p>
+    <p>My earlier research at Shenzhen University of Advanced Technology focused on <strong>whole-slide image analysis</strong> in computational pathology.</p>
   </section>
   <section id="-news">
     <h2>News</h2>
