@@ -1,0 +1,29 @@
+{% assign author = site.author %}
+<section class="hero" aria-labelledby="profile-name">
+  {% for art in site.data.paintings %}
+    <picture{% unless forloop.first %} hidden{% endunless %}>
+      <source media="(max-width: 700px)" {% unless forloop.first %}data-{% endunless %}srcset="{{ '/images/monet-' | append: art.image | append: '-small.webp' | relative_url }}">
+      <img alt="" {% if forloop.first %}fetchpriority="high" {% else %}data-{% endif %}src="{{ '/images/monet-' | append: art.image | append: '.webp' | relative_url }}">
+    </picture>
+  {% endfor %}
+  <img class="portrait" src="{{ author.avatar | relative_url }}" alt="{{ author.name }}" width="184" height="184">
+  <div class="intro">
+    <h1 id="profile-name">Ozzy <em>Chen<svg viewBox="0 0 170 14" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M1 11Q65-6 165 6l-10 .5 14 3Q85 5 12 13l6-2Z"/></svg></em> <span lang="zh">陈卓</span></h1>
+    <p>B.Sc. student at the University of Nottingham Ningbo China<br>Research Assistant at HKUST(GZ) · Di²&nbsp;Lab</p>
+    <div class="contact">
+      <a href="mailto:{{ author.email }}">{% include garden-icon.html name="email" %} Email</a>
+      <a href="{{ author.googlescholar }}">{% include garden-icon.html name="scholar" %} Google Scholar</a>
+      <a href="https://github.com/{{ author.github }}">{% include garden-icon.html name="github" %} GitHub</a>
+      <a href="https://www.linkedin.com/in/{{ author.linkedin }}">{% include garden-icon.html name="linkedin" %} LinkedIn</a>
+    </div>
+  </div>
+  <div class="gallery">
+    <div aria-live="polite">
+      {% for art in site.data.paintings %}
+        <a href="https://www.artic.edu/artworks/{{ art.artwork }}" target="_blank" rel="noopener" {% unless forloop.first %}hidden{% endunless %}><i>{{ art.name }}</i> · Claude Monet</a>
+      {% endfor %}
+    </div>
+    <button aria-label="Previous painting" hidden>{% include garden-icon.html name="left" %}</button>
+    <button aria-label="Next painting" hidden>{% include garden-icon.html name="right" %}</button>
+  </div>
+</section>

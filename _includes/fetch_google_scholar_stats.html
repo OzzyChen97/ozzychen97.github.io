@@ -1,5 +1,5 @@
 <script>
-    $(document).ready(function () {
+    (function () {
         var citationEles = document.querySelectorAll('.paper_citation');
 
         function normalizeArxivId(arxivId) {
@@ -7,7 +7,7 @@
         }
 
         function setPaperCitation(el, count) {
-            el.textContent = '| Citations: ' + (Number.isInteger(count) && count >= 0 ? count : '-');
+            el.textContent = 'Citations: ' + (Number.isInteger(count) && count >= 0 ? count : '-');
         }
 
         // Read the citation snapshot published by the daily workflow.
@@ -19,10 +19,13 @@
 
         // Avoid serving a stale snapshot from the browser/CDN cache after the workflow updates it.
         var gsDataUrl = gsDataBaseUrl + "google-scholar-stats/gs_data.json?v=" + Date.now();
-        $.getJSON(gsDataUrl, function(data) {
+        fetch(gsDataUrl).then(function (response) {
+            if (!response.ok) throw new Error('Statistics unavailable');
+            return response.json();
+        }).then(function (data) {
             if (data['citedby'] !== undefined) {
                 var totalCitEl = document.getElementById('total_cit');
-                if (totalCitEl) totalCitEl.innerHTML = data['citedby'];
+                if (totalCitEl) totalCitEl.textContent = data['citedby'];
             }
 
             var publications = data.publications || {};
@@ -37,13 +40,13 @@
                     byArxiv.get(normalizeArxivId(el.getAttribute('data-arxiv')));
                 setPaperCitation(el, pub && pub.num_citations);
             });
-        }).fail(function() {
+        }).catch(function() {
             var totalCitEl = document.getElementById('total_cit');
-            if (totalCitEl) totalCitEl.innerHTML = '-';
+            if (totalCitEl) totalCitEl.textContent = '-';
 
             citationEles.forEach(function(el) {
                 setPaperCitation(el, '-');
             });
         });
-    });
+    })();
 </script>

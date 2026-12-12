@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% include seo.html %}
+    <meta name="description" content="{{ page.excerpt | escape }}">
+    <meta property="og:image" content="{{ site.author.avatar | absolute_url }}">
+    <link rel="icon" href="{{ '/images/orange.svg' | relative_url }}" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="{{ '/images/apple-touch-icon.png' | relative_url }}">
+    <script>
+      try {
+        if (localStorage.getItem('homepage-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch (_) {}
+    </script>
+    <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">
+    <script defer src="{{ '/assets/js/home.js' | relative_url }}"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+      <div class="wrap bar">
+        <a href="#top" class="brand"><img src="{{ '/images/orange.svg' | relative_url }}" width="35" height="35" alt="">Ozzy <i>Chen</i></a>
+        <nav aria-label="Sections">
+          {% for link in site.data.navigation.main %}
+            <a href="{{ link.url | remove_first: '/' }}"{% if forloop.first %} aria-current="location"{% endif %}>{{ link.title }}</a>
+          {% endfor %}
+        </nav>
+        <div class="tools">
+          <a class="blog" href="https://orangeblog.top/" target="_blank" rel="noopener">Orange Blog {% include garden-icon.html name="out" %}</a>
+          <button class="theme" aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode" hidden>
+            {% include garden-icon.html name="moon" %}{% include garden-icon.html name="sun" %}
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      {% include garden-profile.html %}
+      {{ content }}
+    </main>
+    <footer class="wrap">
+      <span>© {{ site.time | date: '%Y' }} {{ site.title }}</span>
+      <a href="#top">Back to top {% include garden-icon.html name="up" %}</a>
+    </footer>
+    <dialog id="viewer" aria-label="Research figure">
+      <button autofocus aria-label="Close figure">{% include garden-icon.html name="close" %}</button>
+      <img alt="">
+      <a target="_blank" rel="noopener">Open full size {% include garden-icon.html name="out" %}</a>
+    </dialog>
+    {% if site.google_analytics_id %}{% include analytics.html %}{% endif %}
+    {% include fetch_google_scholar_stats.html %}
+    {% include fetch_huggingface_stats.html %}
+  </body>
+</html>

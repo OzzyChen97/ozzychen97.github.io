@@ -1,46 +1,66 @@
 ---
 permalink: /
-title: ""
-excerpt: ""
+layout: home
+title: "Ozzy Chen"
+excerpt: "Ozzy Chen studies mathematics at the University of Nottingham Ningbo China and researches computational pathology and embodied AI."
 author_profile: true
-redirect_from: 
+redirect_from:
   - /homepage/
   - /homepage
   - /about/
   - /about.html
 ---
 
-<span class='anchor' id='about-me'></span>
+<div class="overview">
+  <section id="about-me">
+    <h2>About me</h2>
+    <p>I study <strong>Mathematics &amp; Applied Mathematics</strong> at the <a href="https://www.nottingham.edu.cn/">University of Nottingham Ningbo China</a>. My research focuses on <strong>computational pathology</strong> and <strong>embodied AI</strong>.</p>
+    <p>I’m a research assistant at the Di² Lab at <a href="https://www.hkust-gz.edu.cn/">HKUST(GZ)</a>, where I work on text-to-motion generation and embodied AI with Associate Professor Yutao YUE.</p>
+    <p>I also work remotely on <strong>QuantVLA</strong>, a project on quantizing vision-language-action models, jointly supervised by <a href="https://luoxiao12.github.io/">Assistant Professor Xiao Luo</a> at the <a href="https://www.wisc.edu/">University of Wisconsin–Madison</a> and <a href="https://www.bza.edu.cn/teacher/j9n3khin72s1jan0vp9gbehuyivdvcxr">Assistant Professor Yiyang Gu</a> at the <a href="https://www.bza.edu.cn/">Beijing Zhongguancun Academy</a>.</p>
+    <p>Previously, I developed <strong>TC-SSA</strong> for efficient gigapixel pathology reasoning at Shenzhen University of Advanced Technology.</p>
+  </section>
+  <section id="-news">
+    <h2>News</h2>
+    <ol class="news">
+      <li><time datetime="2026-11">Nov 2026</time><div>Two new preprints on arXiv: <a href="https://arxiv.org/abs/2611.39487">PathSleuth</a> on tracing visual evidence in pathology models, and <a href="https://arxiv.org/abs/2611.39480">STRIDE</a> on humanoid motion under reworded commands.</div></li>
+      <li><time datetime="2026-08">Aug 2026</time><div>Released the <a href="https://huggingface.co/datasets/OzzyChen97/TC-SSA">TC-SSA dataset</a> on Hugging Face.</div></li>
+      <li><time datetime="2026-08">Aug 2026</time><div>Started working on QuantVLA as a Remote Research Assistant, jointly supervised by <a href="https://luoxiao12.github.io/">Assistant Professor Xiao Luo</a> (<a href="https://www.wisc.edu/">University of Wisconsin–Madison</a>) and <a href="https://www.bza.edu.cn/teacher/j9n3khin72s1jan0vp9gbehuyivdvcxr">Assistant Professor Yiyang Gu</a> (<a href="https://www.bza.edu.cn/">Beijing Zhongguancun Academy</a>).</div></li>
+    </ol>
+    <details class="archive">
+      <summary><span>View all news</span><span>Show less</span></summary>
+      <ol class="news">
+      <li><time datetime="2026-06">Jun 2026</time><div>Joined Di² Lab at <a href="https://www.hkust-gz.edu.cn/">HKUST(GZ)</a> as a Research Assistant, supervised by <strong>Associate Professor Yutao YUE</strong>.</div></li>
+      <li><time datetime="2026-06">Jun 2026</time><div>Our paper <strong>TC-SSA: Token Compression via Semantic Slot Aggregation</strong> was accepted to <strong>MICCAI 2026</strong>!</div></li>
+      <li><time datetime="2026-06">Jun 2026</time><div><strong>SparseLearn: Learnable Token Pruning with Continuous Noise Gating for Gigapixel Whole-Slide Images</strong> is now available on <a href="https://arxiv.org/abs/2606.08641">arXiv</a>.</div></li>
+      <li><time datetime="2026-03">Mar 2026</time><div><strong>TC-SSA: Token Compression via Semantic Slot Aggregation</strong> was released on arXiv.</div></li>
+      <li><time datetime="2025-07">Jul 2025</time><div>Joined the Computer Vision and Recognition Center (AI觉-知研究中心) at Shenzhen University of Advanced Technology as a Research Assistant.</div></li>
+      </ol>
+    </details>
+  </section>
+</div>
 
-I am an undergraduate student in **Mathematics & Applied Mathematics** at the [University of Nottingham Ningbo China](https://www.nottingham.edu.cn/). My work sits at the intersection of mathematical foundations and practical machine learning systems.
+<section class="publications" id="-publications">
+  <div class="pub-head">
+    <h2>Publications</h2>
+    <a class="citations" href="{{ site.author.googlescholar }}">{% include garden-icon.html name="scholar" %} Google Scholar · <span id="total_cit">–</span> total citations {% include garden-icon.html name="out" %}</a>
+  </div>
+  <div class="filters" role="group" aria-label="Filter by research area" hidden>
+    <button data-area="all" aria-pressed="true">All</button>
+    <button data-area="pathology" aria-pressed="false">Computational pathology</button>
+    <button data-area="embodied" aria-pressed="false">Embodied AI</button>
+  </div>
+  <h3 class="group-title">Research projects</h3>
 
-My primary research affiliation is with the Di² Lab at [HKUST(GZ)](https://www.hkust-gz.edu.cn/), where I work on **text-to-motion generation** and **embodied AI** under the supervision of **Associate Professor Yutao YUE**. I also work remotely on **QuantVLA**, quantization for efficient Vision-Language-Action models, jointly supervised by [Assistant Professor Xiao Luo](https://luoxiao12.github.io/) at the [University of Wisconsin–Madison](https://www.wisc.edu/) and [Assistant Professor Yiyang Gu](https://www.bza.edu.cn/teacher/j9n3khin72s1jan0vp9gbehuyivdvcxr) at the [Beijing Zhongguancun Academy](https://www.bza.edu.cn/). Previously, at the Shenzhen University of Advanced Technology, I worked on token-efficient gigapixel pathology reasoning and developed **TC-SSA**.
-
-You can find my publications on <a href='https://scholar.google.com/citations?user=x81ITIYAAAAJ'>Google Scholar</a>. Total citations: <span id="total_cit">-</span>.
-
-
-# 🔥 News
-- *2026.11*: &nbsp;📄 Two new preprints on arXiv: [PathSleuth](https://arxiv.org/abs/2611.39487) on tracing visual evidence in pathology models, and [STRIDE](https://arxiv.org/abs/2611.39480) on humanoid motion under reworded commands.
-- *2026.08*: &nbsp;📦 Released the [TC-SSA dataset](https://huggingface.co/datasets/OzzyChen97/TC-SSA) on Hugging Face.
-- *2026.08*: &nbsp;🌐 Started working on QuantVLA as a Remote Research Assistant, jointly supervised by [Assistant Professor Xiao Luo](https://luoxiao12.github.io/) ([University of Wisconsin–Madison](https://www.wisc.edu/)) and [Assistant Professor Yiyang Gu](https://www.bza.edu.cn/teacher/j9n3khin72s1jan0vp9gbehuyivdvcxr) ([Beijing Zhongguancun Academy](https://www.bza.edu.cn/)).
-- *2026.06*: &nbsp;🚀 Joined Di² Lab at [HKUST(GZ)](https://www.hkust-gz.edu.cn/) as a Research Assistant, supervised by **Associate Professor Yutao YUE**.
-- *2026.06*: &nbsp;🎉🎉 Our paper **TC-SSA: Token Compression via Semantic Slot Aggregation** was accepted to **MICCAI 2026**!
-- *2026.06*: &nbsp;📄 **SparseLearn: Learnable Token Pruning with Continuous Noise Gating for Gigapixel Whole-Slide Images** is now available on [arXiv](https://arxiv.org/abs/2606.08641).
-- *2026.03*: &nbsp;📄 **TC-SSA: Token Compression via Semantic Slot Aggregation** was released on arXiv.
-- *2025.07*: &nbsp;🔬 Joined the Computer Vision and Recognition Center (AI觉-知研究中心) at Shenzhen University of Advanced Technology as a Research Assistant.
-
-# 📝 Publications 
-
-## Research Projects
-
-<div class="paper-box paper-box--project">
-  <div class="paper-box-image"><div>
+<article class="paper-box" data-area="embodied">
+  <div class="paper-box-image">
     <a href="{{ '/images/vla-compression-pipeline.jpg' | relative_url }}" aria-label="View the full-size whole-checkpoint compression diagram">
       <img src="{{ '/images/vla-compression-pipeline-card.jpg' | relative_url }}" width="800" height="281" loading="lazy" alt="Whole-checkpoint pipeline: prune unused weights, quantize all live linear weights, package and reload the policy, then audit its size, behavior, and runtime.">
+      {% include garden-icon.html name="zoom" %}
     </a>
-  </div></div>
+  </div>
   <div class="paper-box-text">
-    <h3>Beyond Aggregate Success: Whole-Checkpoint Compression and Behavioral Auditing of Vision-Language-Action Policies</h3>
+    <p class="label">VLA compression</p>
+    <h4>Beyond Aggregate Success: Whole-Checkpoint Compression and Behavioral Auditing of Vision-Language-Action Policies</h4>
     <p class="project-authors"><strong>Zhuo Chen</strong><sup>1,2</sup>, Yiyang Gu<sup>1</sup>, Qiyun Huang<sup>3</sup>, Tianhao Zang<sup>4</sup>, Yuchen Xu<sup>5</sup>, Yifan Wang<sup>6</sup>, Xiao Luo<sup>7</sup></p>
     <details class="project-affiliations">
       <summary>Author affiliations</summary>
@@ -54,22 +74,28 @@ You can find my publications on <a href='https://scholar.google.com/citations?us
         <li>University of Wisconsin–Madison (wisc.edu)</li>
       </ol>
     </details>
-    <ul>
-      <li>Quantizing linear weights across vision, language, and action modules shrinks the full GR00T and π0.5 checkpoints by factors of <strong>5.54 and 4.71</strong>, respectively.</li>
-      <li>On LIBERO-Long, native and compressed GR00T solved nearly the same number of trials (86.9% vs. 86.7%). Starting both from identical states revealed that <strong>126 of 1,000 trials</strong> changed outcome.</li>
-    </ul>
+    <details>
+      <summary>Research highlights</summary>
+      <ul>
+        <li>Quantizing linear weights across vision, language, and action modules shrinks the full GR00T and π0.5 checkpoints by factors of <strong>5.54 and 4.71</strong>, respectively.</li>
+        <li>On LIBERO-Long, native and compressed GR00T solved nearly the same number of trials (86.9% vs. 86.7%). Starting both from identical states revealed that <strong>126 of 1,000 trials</strong> changed outcome.</li>
+      </ul>
+    </details>
   </div>
-</div>
+</article>
 
-<div class="paper-box paper-box--project">
-  <div class="paper-box-image"><div>
+<article class="paper-box" data-area="embodied">
+  <div class="paper-box-image">
     <a href="{{ '/images/stride-training-deployment.jpg' | relative_url }}" aria-label="View the full-size STRIDE architecture">
       <img src="{{ '/images/stride-training-deployment-card.jpg' | relative_url }}" width="800" height="400" loading="lazy" alt="STRIDE uses different trajectory targets for paraphrases and semantic edits during training, then generates motion from one instruction with the original sampler.">
+      {% include garden-icon.html name="zoom" %}
     </a>
-  </div></div>
+  </div>
   <div class="paper-box-text">
-    <h3><a href="https://arxiv.org/abs/2611.39480">Say It Differently, Move the Same: Trustworthy Motion Generation for Language-Driven Humanoids</a></h3>
+    <p class="label">STRIDE</p>
+    <h4><a href="https://arxiv.org/abs/2611.39480">Say It Differently, Move the Same: Trustworthy Motion Generation for Language-Driven Humanoids</a></h4>
     <p class="project-authors">Wenshuo Chen<sup>1</sup>, <strong>Zhuo Chen</strong><sup>1</sup>, Honglin Chu<sup>2</sup>, Shaofeng Liang<sup>1</sup>, Lei Wang<sup>3</sup>, Shang Gao<sup>4</sup>, Jianfei Song<sup>2</sup>, Shiming Li<sup>2</sup>, Xiucheng Wang<sup>5</sup>, Le Yang<sup>6</sup>, Bowen Tian<sup>1</sup>, Jiemin Wu<sup>1</sup>, Songning Lai<sup>1</sup>, Yutao Yue<sup>1</sup></p>
+    <p class="resources"><a href="https://arxiv.org/abs/2611.39480">arXiv:2611.39480</a> <a href="https://arxiv.org/pdf/2611.39480" aria-label="Read the STRIDE paper (PDF)">PDF</a> <span class="paper_citation" data-scholar-id="x81ITIYAAAAJ:d1gkVwhDpl0C" data-arxiv="2611.39480"></span></p>
     <details class="project-affiliations">
       <summary>Author affiliations</summary>
       <ol>
@@ -81,23 +107,28 @@ You can find my publications on <a href='https://scholar.google.com/citations?us
         <li>Sun Yat-sen University (mail.sysu.edu.cn)</li>
       </ol>
     </details>
-    <p>arXiv:2611.39480 · <a href="https://arxiv.org/pdf/2611.39480" aria-label="Read the STRIDE paper (PDF)">PDF</a> <span class="paper_citation" data-scholar-id="x81ITIYAAAAJ:d1gkVwhDpl0C" data-arxiv="2611.39480"></span></p>
-    <ul>
-      <li>STRIDE trains a motion generator to preserve the movement when a command is rephrased, but change it when an instruction changes meaning, such as switching from left to right.</li>
-      <li>On ECHO Lite, motion similarity across paraphrases rose from <strong>0.571 to 0.835</strong>. On a physical Unitree G1, the robot crossed its forearms and walked forward under reworded commands.</li>
-    </ul>
+    <details>
+      <summary>Research highlights</summary>
+      <ul>
+        <li>STRIDE trains a motion generator to preserve the movement when a command is rephrased, but change it when an instruction changes meaning, such as switching from left to right.</li>
+        <li>On ECHO Lite, motion similarity across paraphrases rose from <strong>0.571 to 0.835</strong>. On a physical Unitree G1, the robot crossed its forearms and walked forward under reworded commands.</li>
+      </ul>
+    </details>
   </div>
-</div>
+</article>
 
-<div class="paper-box paper-box--project">
-  <div class="paper-box-image"><div>
+<article class="paper-box" data-area="pathology">
+  <div class="paper-box-image">
     <a href="{{ '/images/pathsleuth-architecture.jpg' | relative_url }}" aria-label="View the full-size PathSleuth architecture">
       <img src="{{ '/images/pathsleuth-architecture-card.jpg' | relative_url }}" width="800" height="534" loading="lazy" alt="PathSleuth routes tissue patches into eight visual tokens for a language model, trains on controlled slide changes, and probes or swaps tokens to trace the answer.">
+      {% include garden-icon.html name="zoom" %}
     </a>
-  </div></div>
+  </div>
   <div class="paper-box-text">
-    <h3><a href="https://arxiv.org/abs/2611.39487">Guessing or Looking? Visual Evidence Tracing and Anchoring for Whole-Slide Pathology VLMs</a></h3>
+    <p class="label">PathSleuth</p>
+    <h4><a href="https://arxiv.org/abs/2611.39487">Guessing or Looking? Visual Evidence Tracing and Anchoring for Whole-Slide Pathology VLMs</a></h4>
     <p class="project-authors"><strong>Zhuo Chen</strong><sup>1</sup>, Wenshuo Chen<sup>1</sup>, Shaofeng Liang<sup>1</sup>, Lei Wang<sup>2</sup>, Le Yang<sup>3</sup>, Zirui Wang<sup>1</sup>, Kaishen Yuan<sup>1</sup>, Songning Lai<sup>1</sup>, Jin-Hao Sheng<sup>4</sup>, Lujundong Li<sup>1</sup>, Yutao Yue<sup>1</sup></p>
+    <p class="resources"><a href="https://arxiv.org/abs/2611.39487">arXiv:2611.39487</a> <a href="https://arxiv.org/pdf/2611.39487" aria-label="Read the PathSleuth paper (PDF)">PDF</a> <span class="paper_citation" data-scholar-id="x81ITIYAAAAJ:9yKSN-GCB0IC" data-arxiv="2611.39487"></span></p>
     <details class="project-affiliations">
       <summary>Author affiliations</summary>
       <ol>
@@ -107,61 +138,80 @@ You can find my publications on <a href='https://scholar.google.com/citations?us
         <li>Nanjing University (nju.edu.cn)</li>
       </ol>
     </details>
-    <p>arXiv:2611.39487 · <a href="https://arxiv.org/pdf/2611.39487" aria-label="Read the PathSleuth paper (PDF)">PDF</a> <span class="paper_citation" data-scholar-id="x81ITIYAAAAJ:9yKSN-GCB0IC" data-arxiv="2611.39487"></span></p>
-    <ul>
-      <li>PathSleuth traces tissue patches through eight compressed visual slots. Swapping one slot with its counterpart from another patient tests whether the model uses that evidence in its answer.</li>
-      <li>Restoring the three highest-ranked slots after swapping all eight recovered <strong>81% of the mean loss</strong> in log probability for the correct answer.</li>
-    </ul>
+    <details>
+      <summary>Research highlights</summary>
+      <ul>
+        <li>PathSleuth traces tissue patches through eight compressed visual slots. Swapping one slot with its counterpart from another patient tests whether the model uses that evidence in its answer.</li>
+        <li>Restoring the three highest-ranked slots after swapping all eight recovered <strong>81% of the mean loss</strong> in log probability for the correct answer.</li>
+      </ul>
+    </details>
   </div>
-</div>
+</article>
 
-## Other papers
+  <h3 class="group-title">Other papers</h3>
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">MICCAI 2026</div><img src="{{ '/images/tc_ssa.png' | relative_url }}" alt="TC-SSA" width="100%"></div></div>
-<div class='paper-box-text' markdown="1">
+<article class="paper-box" data-area="pathology">
+  <div class="paper-box-image">
+    <a href="{{ '/images/tc_ssa.png' | relative_url }}" aria-label="View the full-size TC-SSA diagram">
+      <img src="{{ '/images/tc_ssa.png' | relative_url }}" loading="lazy" alt="TC-SSA architecture">
+      {% include garden-icon.html name="zoom" %}
+    </a>
+  </div>
+  <div class="paper-box-text">
+    <p class="label">MICCAI 2026</p>
+    <h4><a href="https://arxiv.org/abs/2603.01143">TC-SSA: Token Compression via Semantic Slot Aggregation for Gigapixel Pathology Reasoning</a></h4>
+    <p class="project-authors"><strong>Zhuo Chen</strong>, Xiaoyu Yang, Lijian Xu</p>
+    <p class="resources"><a href="https://arxiv.org/abs/2603.01143">arXiv:2603.01143</a> <span class="paper_citation" data-scholar-id="x81ITIYAAAAJ:u5HHmVD_uO8C" data-arxiv="2603.01143"></span></p>
+    <p class="dataset-stat"><a href="https://huggingface.co/datasets/OzzyChen97/TC-SSA">Dataset</a> · Total downloads: <strong id="tc_ssa_total_downloads">-</strong></p>
+    <details>
+      <summary>Research highlights</summary>
+      <ul>
+        <li>Aggregates all WSI patch features into a fixed budget of 32 semantic slots through sparse Top-2 routing.</li>
+        <li>Retains global slide evidence with only <strong>1.7% of the original visual tokens</strong> and <strong>1.72T FLOPs</strong>.</li>
+        <li>Achieves <strong>78.34% overall accuracy</strong> and <strong>77.14% diagnosis accuracy</strong> on SlideBench (TCGA).</li>
+      </ul>
+    </details>
+  </div>
+</article>
 
-[TC-SSA: Token Compression via Semantic Slot Aggregation for Gigapixel Pathology Reasoning](https://arxiv.org/abs/2603.01143)
+<article class="paper-box" data-area="pathology">
+  <div class="paper-box-image">
+    <a href="{{ '/images/sparselearn.png' | relative_url }}" aria-label="View the full-size SparseLearn diagram">
+      <img src="{{ '/images/sparselearn.png' | relative_url }}" loading="lazy" alt="SparseLearn architecture">
+      {% include garden-icon.html name="zoom" %}
+    </a>
+  </div>
+  <div class="paper-box-text">
+    <p class="label">SparseLearn</p>
+    <h4><a href="https://arxiv.org/abs/2606.08641">SparseLearn: Learnable Token Pruning with Continuous Noise Gating for Gigapixel Whole-Slide Images</a></h4>
+    <p class="resources"><a href="https://arxiv.org/abs/2606.08641">arXiv:2606.08641</a> <span class="paper_citation" data-scholar-id="x81ITIYAAAAJ:u-x6o8ySG0sC" data-arxiv="2606.08641"></span></p>
+    <details>
+      <summary>Research highlights</summary>
+      <ul>
+        <li>Learnable token pruning for gigapixel WSI reasoning: a lightweight scorer is optimized end-to-end from downstream supervision instead of relying on training-free spatial sampling.</li>
+        <li>During training, a differentiable Soft Top-K turns scores into continuous token weights that gate variance-preserving noise injection, and a diagonal-attention denoiser recovers the features without cross-token leakage.</li>
+        <li>At inference the gating and denoiser are removed and a deterministic Hard Top-K keeps just <strong>32 visual tokens</strong>, a <strong>128× reduction</strong> from the 4,096-token context, reaching <strong>73.32%</strong> overall accuracy on SlideBench (TCGA) versus 74.81% for the unpruned SlideChat baseline, with competitive zero-shot results on SlideBench (BCNB) and WSI-VQA.</li>
+        <li>Preprint: <a href="https://arxiv.org/abs/2606.08641">arXiv:2606.08641</a>.</li>
+      </ul>
+    </details>
+  </div>
+</article>
+</section>
 
-**Zhuo Chen**, Xiaoyu Yang, Lijian Xu
-
-<span class="paper_citation" data-scholar-id="x81ITIYAAAAJ:u5HHmVD_uO8C" data-arxiv="2603.01143"></span>
-
-<span class="dataset-stat">📦 <a href="https://huggingface.co/datasets/OzzyChen97/TC-SSA">Dataset</a> · Total downloads: <strong id="tc_ssa_total_downloads">-</strong></span>
-
-- Aggregates all WSI patch features into a fixed budget of 32 semantic slots through sparse Top-2 routing.
-- Retains global slide evidence with only **1.7% of the original visual tokens** and **1.72T FLOPs**.
-- Achieves **78.34% overall accuracy** and **77.14% diagnosis accuracy** on SlideBench (TCGA).
-</div>
-</div>
-
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge badge-arxiv">arXiv</div><img src="{{ '/images/sparselearn.png' | relative_url }}" alt="SparseLearn" width="100%"></div></div>
-<div class='paper-box-text' markdown="1">
-
-[SparseLearn: Learnable Token Pruning with Continuous Noise Gating for Gigapixel Whole-Slide Images](https://arxiv.org/abs/2606.08641)
-
-<span class="paper_citation" data-scholar-id="x81ITIYAAAAJ:u-x6o8ySG0sC" data-arxiv="2606.08641"></span>
-
-- Learnable token pruning for gigapixel WSI reasoning: a lightweight scorer is optimized end-to-end from downstream supervision instead of relying on training-free spatial sampling.
-- During training, a differentiable Soft Top-K turns scores into continuous token weights that gate variance-preserving noise injection, and a diagonal-attention denoiser recovers the features without cross-token leakage.
-- At inference the gating and denoiser are removed and a deterministic Hard Top-K keeps just **32 visual tokens**, a **128× reduction** from the 4,096-token context, reaching **73.32%** overall accuracy on SlideBench (TCGA) versus 74.81% for the unpruned SlideChat baseline, with competitive zero-shot results on SlideBench (BCNB) and WSI-VQA.
-- Preprint: [arXiv:2606.08641](https://arxiv.org/abs/2606.08641).
-</div>
-</div>
-
-# 💻 Research Experience
-
+<section id="-research-experience">
+  <h2>Research experience</h2>
 <div class="timeline">
 
   <div class="timeline-item">
     <div class="timeline-info">
-      <div class="timeline-date">2024.09 - 2028.06</div>
+      <div class="timeline-date">Sep 2024 – Jun 2028</div>
       <div class="timeline-logo">
         <img src="{{ '/images/UoN-Logo.jpg' | relative_url }}" alt="UoN">
       </div>
     </div>
     <div class="timeline-dot"></div>
     <div class="timeline-content">
-      <h3>B.Sc. in Mathematics & Applied Mathematics</h3>
+      <h3>B.Sc. in Mathematics &amp; Applied Mathematics</h3>
       <p class="timeline-institution">University of Nottingham</p>
       <ul>
         <li>Relevant Coursework: Linear Algebra, Machine Learning, Deep Learning, Computer Vision.</li>
@@ -171,7 +221,7 @@ You can find my publications on <a href='https://scholar.google.com/citations?us
 
   <div class="timeline-item">
     <div class="timeline-info">
-      <div class="timeline-date">2025.07 - 2026.08</div>
+      <div class="timeline-date">Jul 2025 – Aug 2026</div>
       <div class="timeline-logo">
         <img src="{{ '/images/SUAT-Logo.png' | relative_url }}" alt="SUAT">
       </div>
@@ -190,7 +240,7 @@ You can find my publications on <a href='https://scholar.google.com/citations?us
 
   <div class="timeline-item">
     <div class="timeline-info">
-      <div class="timeline-date">2026.06 - Present</div>
+      <div class="timeline-date">Jun 2026 – Present</div>
       <div class="timeline-logo hkustgz-logo">
         <img src="{{ '/images/HKUSTGZ-Logo.png?v=20260617' | relative_url }}" alt="HKUST(GZ)">
       </div>
@@ -209,7 +259,7 @@ You can find my publications on <a href='https://scholar.google.com/citations?us
 
   <div class="timeline-item">
     <div class="timeline-info">
-      <div class="timeline-date">2026.08 - Present</div>
+      <div class="timeline-date">Aug 2026 – Present</div>
       <div class="timeline-logo uwmadison-logo">
         <img src="{{ '/images/UWMadison-Logo.png' | relative_url }}" alt="University of Wisconsin–Madison">
       </div>
@@ -227,3 +277,5 @@ You can find my publications on <a href='https://scholar.google.com/citations?us
   </div>
 
 </div>
+
+</section>
