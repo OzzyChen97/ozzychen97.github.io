@@ -42,7 +42,7 @@ redirect_from:
 <section class="publications" id="-publications">
   <div class="pub-head">
     <h2>Publications</h2>
-    <a class="citations" href="{{ site.author.googlescholar }}">{% include garden-icon.html name="scholar" %} Google Scholar · <span id="total_cit">–</span> total citations {% include garden-icon.html name="out" %}</a>
+    <a class="citations" href="{{ site.author.googlescholar }}">{% include garden-icon.html name="scholar" %} Google Scholar · <span id="total_cit">{{ site.data.homepage_stats.total_citations }}</span> total citations {% include garden-icon.html name="out" %}</a>
   </div>
   <div class="filters" role="group" aria-label="Filter by research area" hidden>
     <button data-area="all" aria-pressed="true">All</button>
@@ -95,7 +95,7 @@ redirect_from:
     <p class="label">STRIDE</p>
     <h4><a href="https://arxiv.org/abs/2611.39480">Say It Differently, Move the Same: Trustworthy Motion Generation for Language-Driven Humanoids</a></h4>
     <p class="project-authors">Wenshuo Chen<sup>1</sup>, <strong>Zhuo Chen</strong><sup>1</sup>, Honglin Chu<sup>2</sup>, Shaofeng Liang<sup>1</sup>, Lei Wang<sup>3</sup>, Shang Gao<sup>4</sup>, Jianfei Song<sup>2</sup>, Shiming Li<sup>2</sup>, Xiucheng Wang<sup>5</sup>, Le Yang<sup>6</sup>, Bowen Tian<sup>1</sup>, Jiemin Wu<sup>1</sup>, Songning Lai<sup>1</sup>, Yutao Yue<sup>1</sup></p>
-    <p class="resources"><a href="https://arxiv.org/abs/2611.39480">arXiv:2611.39480</a> <a href="https://arxiv.org/pdf/2611.39480" aria-label="Read the STRIDE paper (PDF)">PDF</a> <span class="paper_citation" data-scholar-id="x81ITIYAAAAJ:d1gkVwhDpl0C" data-arxiv="2611.39480"></span></p>
+    <p class="resources"><a href="https://arxiv.org/abs/2611.39480">arXiv:2611.39480</a> <a href="https://arxiv.org/pdf/2611.39480" aria-label="Read the STRIDE paper (PDF)">PDF</a> {% include paper-citation.html arxiv="2611.39480" %}</p>
     <details class="project-affiliations">
       <summary>Author affiliations</summary>
       <ol>
@@ -128,7 +128,7 @@ redirect_from:
     <p class="label">PathSleuth</p>
     <h4><a href="https://arxiv.org/abs/2611.39487">Guessing or Looking? Visual Evidence Tracing and Anchoring for Whole-Slide Pathology VLMs</a></h4>
     <p class="project-authors"><strong>Zhuo Chen</strong><sup>1</sup>, Wenshuo Chen<sup>1</sup>, Shaofeng Liang<sup>1</sup>, Lei Wang<sup>2</sup>, Le Yang<sup>3</sup>, Zirui Wang<sup>1</sup>, Kaishen Yuan<sup>1</sup>, Songning Lai<sup>1</sup>, Jin-Hao Sheng<sup>4</sup>, Lujundong Li<sup>1</sup>, Yutao Yue<sup>1</sup></p>
-    <p class="resources"><a href="https://arxiv.org/abs/2611.39487">arXiv:2611.39487</a> <a href="https://arxiv.org/pdf/2611.39487" aria-label="Read the PathSleuth paper (PDF)">PDF</a> <span class="paper_citation" data-scholar-id="x81ITIYAAAAJ:9yKSN-GCB0IC" data-arxiv="2611.39487"></span></p>
+    <p class="resources"><a href="https://arxiv.org/abs/2611.39487">arXiv:2611.39487</a> <a href="https://arxiv.org/pdf/2611.39487" aria-label="Read the PathSleuth paper (PDF)">PDF</a> {% include paper-citation.html arxiv="2611.39487" %}</p>
     <details class="project-affiliations">
       <summary>Author affiliations</summary>
       <ol>
@@ -161,8 +161,8 @@ redirect_from:
     <p class="label">MICCAI 2026</p>
     <h4><a href="https://arxiv.org/abs/2603.01143">TC-SSA: Token Compression via Semantic Slot Aggregation for Gigapixel Pathology Reasoning</a></h4>
     <p class="project-authors"><strong>Zhuo Chen</strong>, Xiaoyu Yang, Lijian Xu</p>
-    <p class="resources"><a href="https://arxiv.org/abs/2603.01143">arXiv:2603.01143</a> <span class="paper_citation" data-scholar-id="x81ITIYAAAAJ:u5HHmVD_uO8C" data-arxiv="2603.01143"></span></p>
-    <p class="dataset-stat"><a href="https://huggingface.co/datasets/OzzyChen97/TC-SSA">Dataset</a> · Total downloads: <strong id="tc_ssa_total_downloads">-</strong></p>
+    <p class="resources"><a href="https://arxiv.org/abs/2603.01143">arXiv:2603.01143</a> {% include paper-citation.html arxiv="2603.01143" %}</p>
+    <p class="dataset-stat"><a href="https://huggingface.co/datasets/OzzyChen97/TC-SSA">Dataset</a> · Total downloads: <strong id="tc_ssa_total_downloads">{{ site.data.homepage_stats.total_downloads }}</strong></p>
     <details>
       <summary>Research highlights</summary>
       <ul>
@@ -184,7 +184,7 @@ redirect_from:
   <div class="paper-box-text">
     <p class="label">SparseLearn</p>
     <h4><a href="https://arxiv.org/abs/2606.08641">SparseLearn: Learnable Token Pruning with Continuous Noise Gating for Gigapixel Whole-Slide Images</a></h4>
-    <p class="resources"><a href="https://arxiv.org/abs/2606.08641">arXiv:2606.08641</a> <span class="paper_citation" data-scholar-id="x81ITIYAAAAJ:u-x6o8ySG0sC" data-arxiv="2606.08641"></span></p>
+    <p class="resources"><a href="https://arxiv.org/abs/2606.08641">arXiv:2606.08641</a> {% include paper-citation.html arxiv="2606.08641" %}</p>
     <details>
       <summary>Research highlights</summary>
       <ul>

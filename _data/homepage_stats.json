@@ -1,0 +1,24 @@
+{
+  "scholar_id": "x81ITIYAAAAJ",
+  "total_citations": 23,
+  "papers": {
+    "2611.39480": {
+      "scholar_id": "x81ITIYAAAAJ:d1gkVwhDpl0C",
+      "citations": 1
+    },
+    "2611.39487": {
+      "scholar_id": "x81ITIYAAAAJ:9yKSN-GCB0IC",
+      "citations": 0
+    },
+    "2603.01143": {
+      "scholar_id": "x81ITIYAAAAJ:u5HHmVD_uO8C",
+      "citations": 17
+    },
+    "2606.08641": {
+      "scholar_id": "x81ITIYAAAAJ:u-x6o8ySG0sC",
+      "citations": 5
+    }
+  },
+  "dataset": "OzzyChen97/TC-SSA",
+  "total_downloads": "14,463"
+}

@@ -1,0 +1,52 @@
+name: Publish homepage statistics
+
+on:
+  workflow_run:
+    workflows: ["Get Citation Data", "Get Hugging Face Dataset Stats"]
+    branches: [main]
+    types: [completed]
+  workflow_dispatch:
+
+concurrency:
+  group: homepage-statistics
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  publish:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Build statistics from the latest published snapshots
+        run: |
+          git fetch --no-tags --depth=1 origin \
+            refs/heads/google-scholar-stats:refs/remotes/origin/google-scholar-stats \
+            refs/heads/huggingface-stats:refs/remotes/origin/huggingface-stats
+          node --test .github/scripts/homepage-stats.test.cjs
+          node .github/scripts/homepage-stats.cjs
+
+      - name: Publish changed numbers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- _data/homepage_stats.json
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Refresh homepage citation and download counts"
+            git push origin HEAD:main
+          elif [ "$GITHUB_EVENT_NAME" != "workflow_dispatch" ]; then
+            echo "Counts unchanged; no rebuild needed."
+            exit 0
+          fi
+
+          # Pushes with GITHUB_TOKEN don't trigger branch-based Pages builds.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status

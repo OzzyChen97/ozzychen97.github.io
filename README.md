@@ -48,10 +48,9 @@ Some examples:
     1. More configuration details are described in the comments.
 1. Add your homepage content in `_pages/about.md`.
     1. You can use html+markdown syntax just same as jekyll.
-    1. You can use a `<span>` tag with class `show_paper_citations` and attribute `data` to display the citations of your paper. Set the data to the google scholar paper ID. For
-        ```html
-        <span class='show_paper_citations' data='DhtAFkwAAAAJ:ALROH1vI_8AC'></span>
-        ``` 
+    1. For per-paper citations, add an entry keyed by arXiv ID in `_data/homepage_stats.json` with the full Scholar paper ID and its last verified count. Include it in the paper card, e.g. `{% include paper-citation.html arxiv="2603.01143" %}`.
+        The **Publish homepage statistics** workflow checks both stats branches after either collector succeeds. It updates the data file and requests a Pages build only when counts change. Run the workflow manually to retry publishing. Jekyll renders the numbers in the HTML, so visitors don't need access to GitHub's raw file service.
+
         > Q: How to get the google scholar paper ID?   
         > A: Enter your google scholar homepage and click the paper name. Then you can see the paper ID from `citation_for_view=XXXX`, where `XXXX` is the required paper ID.
 1. Your page will be published at `https://USERNAME.github.io`.

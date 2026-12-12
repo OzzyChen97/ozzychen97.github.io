@@ -13,7 +13,6 @@ description              : "Undergraduate student at University of Nottingham an
 url                      : "https://homepage.orangeblog.top"
 baseurl                  : ""
 repository               : "OzzyChen97/ozzychen97.github.io"
-google_scholar_stats_use_cdn : false
 
 # google analytics
 google_analytics_id      :  # get google_analytics_id from https://analytics.google.com/analytics/

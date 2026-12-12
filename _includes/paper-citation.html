@@ -1,0 +1,2 @@
+{%- assign paper = site.data.homepage_stats.papers[include.arxiv] -%}
+<span class="paper_citation" data-scholar-id="{{ paper.scholar_id | escape }}" data-arxiv="{{ include.arxiv }}">Citations: {{ paper.citations }}</span>
