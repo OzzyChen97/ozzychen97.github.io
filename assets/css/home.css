@@ -108,7 +108,7 @@ nav a[aria-current]::after {
 .hero::after {
   content: "";
   z-index: -1;
-  background: linear-gradient(90deg, #102e27d9, #0e2b24ba 33%, #11382a8a 56%, transparent 84%),
+  background: linear-gradient(90deg, #102e27d9, #0e2b24be 38%, #11382aaa 67%, transparent 95%),
               linear-gradient(0deg, #0c281f99, transparent 26%);
 }
 .portrait {
@@ -124,6 +124,8 @@ h1 em { position: relative; }
 h1 em svg { position: absolute; width: 104%; height: .18em; left: -2%; bottom: -.03em; color: #efba5b; }
 h1 span { font: 400 max(14px, .4em)/1 'Songti SC', 'STSong', serif; letter-spacing: .12em; margin-left: .15em; color: #fff4d6; }
 .intro p { font-size: clamp(16px, 1.32vw, 19px); margin: 15px 0 20px; line-height: 1.6; text-shadow: 0 1px 5px #0a201d88; }
+.intro { max-width: 610px; min-width: 0; }
+.intro .research-focus { font-size: 16px; line-height: 1.55; margin-top: -6px; text-wrap: pretty; }
 .contact { flex-wrap: wrap; gap: 10px; }
 .contact a, .gallery button {
   color: #fff;
@@ -254,8 +256,8 @@ details[open] > summary::after { transform: translateY(3px) rotate(225deg); }
 h4 { color: var(--ink); font: bold clamp(17px, 16px + .25vw, 19px)/1.35 var(--serif); letter-spacing: -.012em; margin: 6px 0 9px; }
 h4 a { color: inherit; }
 .project-authors { font-size: 14px; }
-.credited-author { white-space: nowrap; }
-.author-role { font-size: 12px; font-weight: 600; color: var(--leaf); background: var(--tint); padding: 2px 6px; border-radius: 5px; }
+.contribution { margin-top: 10px; }
+.venue { text-transform: none; letter-spacing: .025em; font-size: 14px; }
 sup { font-size: .7em; line-height: 0; color: var(--quiet); }
 .resources, .dataset-stat { color: var(--quiet); margin-top: 10px; gap: 16px; font-size: 14px; }
 .paper-box details { display: inline-block; vertical-align: top; margin: 10px 18px 0 0; }
@@ -380,6 +382,7 @@ footer { padding-block: 26px; color: var(--quiet); font-size: 14px; }
   .hero::after { background: linear-gradient(0deg, #092a23c4, #0a2722ac 60%, #0b211a47); }
   .portrait { width: 112px; border-width: 3px; }
   .intro p { font-size: 15px; max-width: 27em; margin: 15px auto 18px; text-wrap: balance; }
+  .intro .research-focus { font-size: 14px; text-wrap: balance; }
   .contact { justify-content: center; }
   .gallery { left: 8px; right: 8px; bottom: 16px; justify-content: center; }
   .gallery a { font-size: 12px; margin-right: 2px; }

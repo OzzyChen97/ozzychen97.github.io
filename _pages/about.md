@@ -49,69 +49,27 @@ redirect_from:
     <button data-area="pathology" aria-pressed="false">Computational pathology</button>
     <button data-area="embodied" aria-pressed="false">Embodied AI</button>
   </div>
-  <h3 class="group-title">Research projects</h3>
+  <h3 class="group-title">Featured research</h3>
 
-<article class="paper-box" data-area="embodied">
+<article class="paper-box" data-area="pathology">
   <div class="paper-box-image">
-    <a href="{{ '/images/vla-compression-pipeline.jpg' | relative_url }}" aria-label="View the full-size whole-checkpoint compression diagram">
-      <img src="{{ '/images/vla-compression-pipeline-card.jpg' | relative_url }}" width="800" height="281" loading="lazy" alt="Whole-checkpoint pipeline: prune unused weights, quantize all live linear weights, package and reload the policy, then audit its size, behavior, and runtime.">
+    <a href="{{ '/images/tc_ssa.png' | relative_url }}" aria-label="View the full-size TC-SSA diagram">
+      <img src="{{ '/images/tc_ssa.png' | relative_url }}" loading="lazy" alt="TC-SSA architecture">
       {% include garden-icon.html name="zoom" %}
     </a>
   </div>
   <div class="paper-box-text">
-    <p class="label">VLA compression</p>
-    <h4>Beyond Aggregate Success: Whole-Checkpoint Compression and Behavioral Auditing of Vision-Language-Action Policies</h4>
-    <p class="project-authors"><strong>Zhuo Chen</strong><sup>1,2</sup>, Yiyang Gu<sup>1</sup>, Qiyun Huang<sup>3</sup>, Tianhao Zang<sup>4</sup>, Yuchen Xu<sup>5</sup>, Yifan Wang<sup>6</sup>, Xiao Luo<sup>7</sup></p>
-    <details class="project-affiliations">
-      <summary>Author affiliations</summary>
-      <ol>
-        <li>Beijing Zhongguancun Academy (bza.edu.cn)</li>
-        <li>The University of Nottingham Ningbo China (nottingham.edu.cn)</li>
-        <li>Peking University (pku.edu.cn)</li>
-        <li>University of Maryland, College Park (umd.edu)</li>
-        <li>University of Nottingham (nottingham.ac.uk)</li>
-        <li>University of International Business and Economics (uibe.edu.cn)</li>
-        <li>University of Wisconsin–Madison (wisc.edu)</li>
-      </ol>
-    </details>
+    <p class="label venue">MICCAI 2026 · Co-first author (listed first)</p>
+    <h4><a href="https://arxiv.org/abs/2603.01143">TC-SSA: Token Compression via Semantic Slot Aggregation for Gigapixel Pathology Reasoning</a></h4>
+    <p class="project-authors"><strong>Zhuo Chen</strong>, Xiaoyu Yang, Lijian Xu</p>
+    <p class="resources"><a href="https://link.springer.com/chapter/10.1007/978-3-032-38059-3_58">Published version (Springer)</a> <a href="https://arxiv.org/abs/2603.01143">arXiv:2603.01143</a> {% include paper-citation.html arxiv="2603.01143" %}</p>
+    <p class="dataset-stat"><a href="https://huggingface.co/datasets/OzzyChen97/TC-SSA">Dataset</a> · Total downloads: <strong id="tc_ssa_total_downloads">{{ site.data.homepage_stats.total_downloads }}</strong></p>
     <details>
       <summary>Research highlights</summary>
       <ul>
-        <li>Quantizing linear weights across vision, language, and action modules shrinks the full GR00T and π0.5 checkpoints by factors of <strong>5.54 and 4.71</strong>, respectively.</li>
-        <li>On LIBERO-Long, native and compressed GR00T solved nearly the same number of trials (86.9% vs. 86.7%). Starting both from identical states revealed that <strong>126 of 1,000 trials</strong> changed outcome.</li>
-      </ul>
-    </details>
-  </div>
-</article>
-
-<article class="paper-box" data-area="embodied">
-  <div class="paper-box-image">
-    <a href="{{ '/images/stride-training-deployment.jpg' | relative_url }}" aria-label="View the full-size STRIDE architecture">
-      <img src="{{ '/images/stride-training-deployment-card.jpg' | relative_url }}" width="800" height="400" loading="lazy" alt="STRIDE uses different trajectory targets for paraphrases and semantic edits during training, then generates motion from one instruction with the original sampler.">
-      {% include garden-icon.html name="zoom" %}
-    </a>
-  </div>
-  <div class="paper-box-text">
-    <p class="label">STRIDE</p>
-    <h4><a href="https://arxiv.org/abs/2611.39480">Say It Differently, Move the Same: Trustworthy Motion Generation for Language-Driven Humanoids</a></h4>
-    <p class="project-authors">Wenshuo Chen<sup>1</sup>, <span class="credited-author"><strong>Zhuo Chen</strong><sup>1</sup> <span class="author-role">Core Contributor</span></span>, Honglin Chu<sup>2</sup>, Shaofeng Liang<sup>1</sup>, Lei Wang<sup>3</sup>, Shang Gao<sup>4</sup>, Jianfei Song<sup>2</sup>, Shiming Li<sup>2</sup>, Xiucheng Wang<sup>5</sup>, Le Yang<sup>6</sup>, Bowen Tian<sup>1</sup>, Jiemin Wu<sup>1</sup>, Songning Lai<sup>1</sup>, Yutao Yue<sup>1</sup></p>
-    <p class="resources"><a href="https://arxiv.org/abs/2611.39480">arXiv:2611.39480</a> <a href="https://arxiv.org/pdf/2611.39480" aria-label="Read the STRIDE paper (PDF)">PDF</a> {% include paper-citation.html arxiv="2611.39480" %}</p>
-    <details class="project-affiliations">
-      <summary>Author affiliations</summary>
-      <ol>
-        <li>The Hong Kong University of Science and Technology (hkust-gz.edu.cn)</li>
-        <li>LimX Dynamics (limxdynamics.com)</li>
-        <li>Griffith University (griffith.edu.au)</li>
-        <li>University of Macau (um.edu.mo)</li>
-        <li>Xi'an University of Electronic Science and Technology (xidian.edu.cn)</li>
-        <li>Sun Yat-sen University (mail.sysu.edu.cn)</li>
-      </ol>
-    </details>
-    <details>
-      <summary>Research highlights</summary>
-      <ul>
-        <li>STRIDE trains a motion generator to preserve the movement when a command is rephrased, but change it when an instruction changes meaning, such as switching from left to right.</li>
-        <li>On ECHO Lite, motion similarity across paraphrases rose from <strong>0.571 to 0.835</strong>. On a physical Unitree G1, the robot crossed its forearms and walked forward under reworded commands.</li>
+        <li>Aggregates all WSI patch features into a fixed budget of 32 semantic slots through sparse Top-2 routing.</li>
+        <li>Retains global slide evidence with only <strong>1.7% of the original visual tokens</strong> and <strong>1.72T FLOPs</strong>.</li>
+        <li>Achieves <strong>78.34% overall accuracy</strong> and <strong>77.14% diagnosis accuracy</strong> on SlideBench (TCGA).</li>
       </ul>
     </details>
   </div>
@@ -148,31 +106,76 @@ redirect_from:
   </div>
 </article>
 
-  <h3 class="group-title">Other papers</h3>
-
-<article class="paper-box" data-area="pathology">
+<article class="paper-box" data-area="embodied">
   <div class="paper-box-image">
-    <a href="{{ '/images/tc_ssa.png' | relative_url }}" aria-label="View the full-size TC-SSA diagram">
-      <img src="{{ '/images/tc_ssa.png' | relative_url }}" loading="lazy" alt="TC-SSA architecture">
+    <a href="{{ '/images/vla-compression-pipeline.jpg' | relative_url }}" aria-label="View the full-size whole-checkpoint compression diagram">
+      <img src="{{ '/images/vla-compression-pipeline-card.jpg' | relative_url }}" width="800" height="281" loading="lazy" alt="Whole-checkpoint pipeline: prune unused weights, quantize all live linear weights, package and reload the policy, then audit its size, behavior, and runtime.">
       {% include garden-icon.html name="zoom" %}
     </a>
   </div>
   <div class="paper-box-text">
-    <p class="label">MICCAI 2026</p>
-    <h4><a href="https://arxiv.org/abs/2603.01143">TC-SSA: Token Compression via Semantic Slot Aggregation for Gigapixel Pathology Reasoning</a></h4>
-    <p class="project-authors"><strong>Zhuo Chen</strong>, Xiaoyu Yang, Lijian Xu</p>
-    <p class="resources"><a href="https://arxiv.org/abs/2603.01143">arXiv:2603.01143</a> {% include paper-citation.html arxiv="2603.01143" %}</p>
-    <p class="dataset-stat"><a href="https://huggingface.co/datasets/OzzyChen97/TC-SSA">Dataset</a> · Total downloads: <strong id="tc_ssa_total_downloads">{{ site.data.homepage_stats.total_downloads }}</strong></p>
+    <p class="label">QuantVLA</p>
+    <h4>Beyond Aggregate Success: Whole-Checkpoint Compression and Behavioral Auditing of Vision-Language-Action Policies</h4>
+    <p class="project-authors"><strong>Zhuo Chen</strong><sup>1,2</sup>, Yiyang Gu<sup>1</sup>, Qiyun Huang<sup>3</sup>, Tianhao Zang<sup>4</sup>, Yuchen Xu<sup>5</sup>, Yifan Wang<sup>6</sup>, Xiao Luo<sup>7</sup></p>
+    <details class="project-affiliations">
+      <summary>Author affiliations</summary>
+      <ol>
+        <li>Beijing Zhongguancun Academy (bza.edu.cn)</li>
+        <li>The University of Nottingham Ningbo China (nottingham.edu.cn)</li>
+        <li>Peking University (pku.edu.cn)</li>
+        <li>University of Maryland, College Park (umd.edu)</li>
+        <li>University of Nottingham (nottingham.ac.uk)</li>
+        <li>University of International Business and Economics (uibe.edu.cn)</li>
+        <li>University of Wisconsin–Madison (wisc.edu)</li>
+      </ol>
+    </details>
     <details>
       <summary>Research highlights</summary>
       <ul>
-        <li>Aggregates all WSI patch features into a fixed budget of 32 semantic slots through sparse Top-2 routing.</li>
-        <li>Retains global slide evidence with only <strong>1.7% of the original visual tokens</strong> and <strong>1.72T FLOPs</strong>.</li>
-        <li>Achieves <strong>78.34% overall accuracy</strong> and <strong>77.14% diagnosis accuracy</strong> on SlideBench (TCGA).</li>
+        <li>Quantizing linear weights across vision, language, and action modules shrinks the full GR00T and π0.5 checkpoints by factors of <strong>5.54 and 4.71</strong>, respectively.</li>
+        <li>On LIBERO-Long, native and compressed GR00T solved nearly the same number of trials (86.9% vs. 86.7%). Starting both from identical states revealed that <strong>126 of 1,000 trials</strong> changed outcome.</li>
       </ul>
     </details>
   </div>
 </article>
+
+  <h3 class="group-title">Embodied AI</h3>
+
+<article class="paper-box" data-area="embodied">
+  <div class="paper-box-image">
+    <a href="{{ '/images/stride-training-deployment.jpg' | relative_url }}" aria-label="View the full-size STRIDE architecture">
+      <img src="{{ '/images/stride-training-deployment-card.jpg' | relative_url }}" width="800" height="400" loading="lazy" alt="STRIDE uses different trajectory targets for paraphrases and semantic edits during training, then generates motion from one instruction with the original sampler.">
+      {% include garden-icon.html name="zoom" %}
+    </a>
+  </div>
+  <div class="paper-box-text">
+    <p class="label">STRIDE</p>
+    <h4><a href="https://arxiv.org/abs/2611.39480">Say It Differently, Move the Same: Trustworthy Motion Generation for Language-Driven Humanoids</a></h4>
+    <p class="project-authors">Wenshuo Chen<sup>1</sup>, <strong>Zhuo Chen</strong><sup>1</sup>, Honglin Chu<sup>2</sup>, Shaofeng Liang<sup>1</sup>, Lei Wang<sup>3</sup>, Shang Gao<sup>4</sup>, Jianfei Song<sup>2</sup>, Shiming Li<sup>2</sup>, Xiucheng Wang<sup>5</sup>, Le Yang<sup>6</sup>, Bowen Tian<sup>1</sup>, Jiemin Wu<sup>1</sup>, Songning Lai<sup>1</sup>, Yutao Yue<sup>1</sup></p>
+    <p class="contribution"><strong>My contribution:</strong> I conducted all experiments and wrote the manuscript.</p>
+    <p class="resources"><a href="https://arxiv.org/abs/2611.39480">arXiv:2611.39480</a> <a href="https://arxiv.org/pdf/2611.39480" aria-label="Read the STRIDE paper (PDF)">PDF</a> {% include paper-citation.html arxiv="2611.39480" %}</p>
+    <details class="project-affiliations">
+      <summary>Author affiliations</summary>
+      <ol>
+        <li>The Hong Kong University of Science and Technology (hkust-gz.edu.cn)</li>
+        <li>LimX Dynamics (limxdynamics.com)</li>
+        <li>Griffith University (griffith.edu.au)</li>
+        <li>University of Macau (um.edu.mo)</li>
+        <li>Xi'an University of Electronic Science and Technology (xidian.edu.cn)</li>
+        <li>Sun Yat-sen University (mail.sysu.edu.cn)</li>
+      </ol>
+    </details>
+    <details>
+      <summary>Research highlights</summary>
+      <ul>
+        <li>STRIDE trains a motion generator to preserve the movement when a command is rephrased, but change it when an instruction changes meaning, such as switching from left to right.</li>
+        <li>On ECHO Lite, motion similarity across paraphrases rose from <strong>0.571 to 0.835</strong>. On a physical Unitree G1, the robot crossed its forearms and walked forward under reworded commands.</li>
+      </ul>
+    </details>
+  </div>
+</article>
+
+  <h3 class="group-title">Computational pathology</h3>
 
 <article class="paper-box" data-area="pathology">
   <div class="paper-box-image">
