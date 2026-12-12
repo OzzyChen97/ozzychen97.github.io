@@ -254,6 +254,8 @@ details[open] > summary::after { transform: translateY(3px) rotate(225deg); }
 h4 { color: var(--ink); font: bold clamp(17px, 16px + .25vw, 19px)/1.35 var(--serif); letter-spacing: -.012em; margin: 6px 0 9px; }
 h4 a { color: inherit; }
 .project-authors { font-size: 14px; }
+.credited-author { white-space: nowrap; }
+.author-role { font-size: 12px; font-weight: 600; color: var(--leaf); background: var(--tint); padding: 2px 6px; border-radius: 5px; }
 sup { font-size: .7em; line-height: 0; color: var(--quiet); }
 .resources, .dataset-stat { color: var(--quiet); margin-top: 10px; gap: 16px; font-size: 14px; }
 .paper-box details { display: inline-block; vertical-align: top; margin: 10px 18px 0 0; }
