@@ -152,7 +152,7 @@ redirect_from:
     <p class="label">STRIDE</p>
     <h4><a href="https://arxiv.org/abs/2611.39480">Say It Differently, Move the Same: Trustworthy Motion Generation for Language-Driven Humanoids</a></h4>
     <p class="project-authors">Wenshuo Chen<sup>1</sup>, <strong>Zhuo Chen</strong><sup>1</sup>, Honglin Chu<sup>2</sup>, Shaofeng Liang<sup>1</sup>, Lei Wang<sup>3</sup>, Shang Gao<sup>4</sup>, Jianfei Song<sup>2</sup>, Shiming Li<sup>2</sup>, Xiucheng Wang<sup>5</sup>, Le Yang<sup>6</sup>, Bowen Tian<sup>1</sup>, Jiemin Wu<sup>1</sup>, Songning Lai<sup>1</sup>, Yutao Yue<sup>1</sup></p>
-    <p class="contribution"><strong>My contribution:</strong> I conducted all experiments and wrote the manuscript.</p>
+    <p class="contribution"><strong class="contribution-role">Core Contributor</strong> I independently conducted all experiments and wrote the entire manuscript.</p>
     <p class="resources"><a href="https://arxiv.org/abs/2611.39480">arXiv:2611.39480</a> <a href="https://arxiv.org/pdf/2611.39480" aria-label="Read the STRIDE paper (PDF)">PDF</a> {% include paper-citation.html arxiv="2611.39480" %}</p>
     <details class="project-affiliations">
       <summary>Author affiliations</summary>

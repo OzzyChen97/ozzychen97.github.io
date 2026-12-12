@@ -257,6 +257,7 @@ h4 { color: var(--ink); font: bold clamp(17px, 16px + .25vw, 19px)/1.35 var(--se
 h4 a { color: inherit; }
 .project-authors { font-size: 14px; }
 .contribution { margin-top: 10px; }
+.contribution-role { display: inline-block; margin-right: 4px; padding: 2px 7px; border-radius: 5px; background: var(--tint); color: var(--leaf); font-size: 12px; }
 .venue { text-transform: none; letter-spacing: .025em; font-size: 14px; }
 sup { font-size: .7em; line-height: 0; color: var(--quiet); }
 .resources, .dataset-stat { color: var(--quiet); margin-top: 10px; gap: 16px; font-size: 14px; }
