@@ -4,8 +4,8 @@
   "scholar_id": "x81ITIYAAAAJ",
   "name": "Zhuo Chen",
   "affiliation": "University of Nottingham NingBo China ; Hong Kong University of Science and Technology (Guangzhou)",
-  "citedby": 24,
-  "citedby5y": 24,
+  "citedby": 27,
+  "citedby5y": 27,
   "hindex": 2,
   "hindex5y": 2,
   "i10index": 1,
@@ -22,7 +22,7 @@
       },
       "filled": false,
       "author_pub_id": "x81ITIYAAAAJ:u5HHmVD_uO8C",
-      "num_citations": 18
+      "num_citations": 20
     },
     "x81ITIYAAAAJ:u-x6o8ySG0sC": {
       "container_type": "Publication",
@@ -48,7 +48,7 @@
       },
       "filled": false,
       "author_pub_id": "x81ITIYAAAAJ:d1gkVwhDpl0C",
-      "num_citations": 1
+      "num_citations": 2
     },
     "x81ITIYAAAAJ:9yKSN-GCB0IC": {
       "container_type": "Publication",
@@ -65,5 +65,5 @@
     }
   },
   "source_route": "wayback",
-  "updated": "2026-12-24T17:42:49+00:00"
+  "updated": "2026-12-25T17:43:52+00:00"
 }
