@@ -16,9 +16,9 @@
       "source": "AUTHOR_PUBLICATION_ENTRY",
       "bib": {
         "title": "Tc-ssa: Token compression via semantic slot aggregation for gigapixel pathology reasoning",
-        "author": "Z Chen, X Yang, L Xu",
+        "author": "Z Chen, S Young, L Xu",
         "pub_year": "2026",
-        "citation": "International Conference on Medical Image Computing and Computer-Assisted …, 2026"
+        "citation": "arXiv preprint arXiv:2603.01143, 2026"
       },
       "filled": false,
       "author_pub_id": "x81ITIYAAAAJ:u5HHmVD_uO8C",
@@ -65,5 +65,5 @@
     }
   },
   "source_route": "wayback",
-  "updated": "2026-12-31T00:27:31+00:00"
+  "updated": "2027-01-02T10:19:29+00:00"
 }
